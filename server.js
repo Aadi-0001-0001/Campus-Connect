@@ -99,7 +99,7 @@ http.createServer((req,res)=>{
     send(200,api(req.method,parts,b,me,url.searchParams,token));
   }catch(e){if(!e.status)console.error(e);send(e.status||500,{error:e.status?e.message:'Server error'})}});
 }).listen(process.env.PORT||3000,()=>console.log('http://localhost:'+(process.env.PORT||3000)));
-const crypto = require("crypto");
+
 
 function generateOtp() {
   return crypto.randomInt(100000, 999999).toString();
