@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,email TEXT UNIQUE,username TEXT UNIQUE,name TEXT,bio TEXT DEFAULT '',avatar TEXT DEFAULT '',college_id INTEGER);
+CREATE TABLE IF NOT EXISTS otps(email TEXT PRIMARY KEY,code TEXT,expires INTEGER,tries INTEGER);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id INTEGER);
+CREATE TABLE IF NOT EXISTS colleges(id INTEGER PRIMARY KEY,name TEXT UNIQUE);
+CREATE TABLE IF NOT EXISTS posts(id INTEGER PRIMARY KEY,user_id INTEGER,type TEXT,caption TEXT,media TEXT,created INTEGER);
+CREATE TABLE IF NOT EXISTS likes(user_id INTEGER,post_id INTEGER,UNIQUE(user_id,post_id));
+CREATE TABLE IF NOT EXISTS saves(user_id INTEGER,post_id INTEGER,UNIQUE(user_id,post_id));
+CREATE TABLE IF NOT EXISTS comments(id INTEGER PRIMARY KEY,post_id INTEGER,user_id INTEGER,text TEXT);
+CREATE TABLE IF NOT EXISTS follows(user_id INTEGER,target INTEGER,UNIQUE(user_id,target));
+CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY,sender INTEGER,receiver INTEGER,college_id INTEGER,text TEXT,created INTEGER);
+CREATE TABLE IF NOT EXISTS notifications(id INTEGER PRIMARY KEY,user_id INTEGER,actor INTEGER,text TEXT,created INTEGER);
+INSERT OR IGNORE INTO colleges(name) VALUES('GLA University'),('IIT Kanpur'),('DU'),('AKGEC'),('Lovely Professional University'),('Amity University');
